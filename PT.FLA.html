@@ -662,8 +662,7 @@
       </p>
       <button type="button" class="btn-enter" onclick="masukWebsite()">
         MASUK
-      </button>
-     
+      </button>     
     </div>
   </div>
 
@@ -1019,8 +1018,11 @@
           <p>HP / WA: 0816 499 1986 | Email: farafalestariabadi@gmail.com</p>
         </div>
       </div>
-      <div class="copyright">
-        &copy; 2026 PT. Farafa Lestari Abadi — Tumbuh untuk Masa Depan.
+     <div class="copyright" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+        <span>&copy; 2026 PT. Farafa Lestari Abadi — Tumbuh untuk Masa Depan.</span>
+        <span style="font-size: 0.85rem; opacity: 0.85;">
+          &#128065; Total Pengunjung: <strong id="visitor-count">...</strong>
+        </span>
       </div>
     </div>
   </footer>
@@ -1088,6 +1090,34 @@
       </div>
     </div>
   </div>
+
+<!-- ================= SCRIPT HITUNG PENGUNJUNG OTOMATIS (ANTI-CORS) ================= -->
+  <script>
+    function tampilkanPengunjung(data) {
+      const el = document.getElementById('visitor-count');
+      if (el && data && data.count !== undefined) {
+        el.textContent = data.count.toLocaleString('id-ID');
+      }
+    }
+
+    (function hitungPengunjung() {
+      const APPS_SCRIPT_VISITOR_URL = 'https://script.google.com/macros/s/AKfycbzMWwS7tENl25ucKHHX2uD6oKzmdHFieF-yKWBsnVgXRU8_7jLfQuRUuiZ95SYZeihm/exec';
+      const sudahDihitung = sessionStorage.getItem('fla_visited');
+      const actionParam = sudahDihitung ? '' : '&action=up';
+
+      if (!sudahDihitung) {
+        sessionStorage.setItem('fla_visited', 'true');
+      }
+
+      const script = document.createElement('script');
+      script.src = `${APPS_SCRIPT_VISITOR_URL}?callback=tampilkanPengunjung${actionParam}`;
+      script.onerror = function() {
+        const el = document.getElementById('visitor-count');
+        if (el) el.textContent = '-';
+      };
+      document.body.appendChild(script);
+    })();
+  </script>
 
   <!-- ================= JAVASCRIPT INTERAKTIF ================= -->
   <script>
